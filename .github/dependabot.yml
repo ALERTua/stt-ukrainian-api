@@ -4,14 +4,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
+  # pyproject.toml and uv.lock
   - package-ecosystem: uv
     directory: "/"
     schedule:
       interval: "weekly"
+    # the cooldown applies only to version updates, security updates come at once
+    cooldown:
+      default-days: 3
+  # base images in the Dockerfile
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
