@@ -24,7 +24,6 @@ on:
       - ".github/dependabot.yml"
       - ".pre-commit-config.yaml"
       - "media/**"
-      - "script/**"
       - "test/**"
       - "*.example"
 
@@ -59,11 +58,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          # the default glob walks script/, where broken symlinks stop the walk with ENAMETOOLONG
-          cache-dependency-glob: uv.lock
       # the lock file must match pyproject.toml, and each dependency must install
       - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
       # the app connects to gradio at import, so the check only compiles the code
       - run: uv run python -m compileall -q app
 
