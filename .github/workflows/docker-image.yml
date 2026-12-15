@@ -95,11 +95,3 @@ jobs:
       actions: write # start of docker-image.yml
     with:
       workflows: docker-image.yml
-
-  # comments one table of the builds of the run on the pull request; remove after the move ends
-  report:
-    needs: build-and-publish
-    if: always()
-    uses: ALERTua/ci-workflows/.github/workflows/pr-report.yml@v4.3.0
-    permissions:
-      pull-requests: write # comment of the build results on the pull request
