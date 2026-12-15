@@ -5,7 +5,6 @@ litellm_uuid.txt
 biome.json
 Modelfile
 data/
-script/
 test/
 
 # Git
