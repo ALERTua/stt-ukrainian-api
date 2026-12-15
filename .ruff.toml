@@ -1,3 +1,6 @@
+# the formatter and the linter use the same line length
+line-length = 120
+
 [lint]
 select = [
     "ALL",
@@ -13,6 +16,7 @@ ignore = [
     "D100", # Missing docstring in public module
     "G004", # Logging statement uses f-string
     "D104", # Missing docstring in public package
+    "CPY001", # Missing copyright notice, the LICENSE file covers the project
 ]
 [lint.extend-per-file-ignores]
 "test/**/*.py" = [

@@ -2,12 +2,13 @@ import logging
 import os
 import tempfile
 import time
+from pathlib import Path
+from typing import Annotated
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse, Response
-
-from dotenv import load_dotenv
 from gradio_client import Client, handle_file
 
 load_dotenv()
@@ -25,7 +26,7 @@ app.add_middleware(
 )
 GRADIO_URL = os.getenv("GRADIO_URL", "http://gradio:7860")
 UVICORN_PORT = int(os.getenv("UVICORN_PORT", "8000"))
-UVICORN_HOST = os.getenv("UVICORN_HOST", "0.0.0.0")
+UVICORN_HOST = os.getenv("UVICORN_HOST", "0.0.0.0")  # noqa: S104 the container must accept outside connections
 
 gr_client = None
 while gr_client is None:
@@ -38,12 +39,13 @@ while gr_client is None:
 
 @app.post("/v1/audio/transcriptions")
 async def transcribe(
-    file: UploadFile = File(...),
-    response_format: str = Form("json"),
-):
+    file: Annotated[UploadFile, File()],
+    response_format: Annotated[str, Form()] = "json",
+) -> Response:
+    """Transcribe the uploaded audio file through gradio, in the OpenAI API format."""
     LOG.info(f"Transcribing file: {file.filename}, {response_format=}")
 
-    with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(file.filename)[1]) as tmp:
+    with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
         tmp.write(await file.read())
         temp_path = tmp.name
 
@@ -54,10 +56,10 @@ async def transcribe(
         )
         LOG.info(f"Transcription result: {result}")
         try:
-            result = result.split('\n')[4].lstrip('> ')
+            result = result.split("\n")[4].lstrip("> ")
             LOG.info(f"Clean transcription result: {result}")
-        except:
-            pass
+        except IndexError, AttributeError:
+            LOG.debug("The transcription result has no clean line, it stays as it is")
 
         if response_format == "text":
             return Response(content=result, media_type="text/plain")
@@ -67,16 +69,18 @@ async def transcribe(
         LOG.exception("Error transcribing audio")
         return Response(content="Transcription failed", status_code=500)
     finally:
-        os.remove(temp_path)
+        Path(temp_path).unlink()  # noqa: ASYNC240 the removal of one local temp file is short
 
 
 @app.get("/health")
-def get_health():
+def get_health() -> dict[str, str]:
+    """Answer the health check of the container."""
     return {"status": "OK"}
 
 
 @app.get("/")
-def root():
+def root() -> RedirectResponse:
+    """Redirect to the gradio interface."""
     return RedirectResponse(url=GRADIO_URL)
 
 
