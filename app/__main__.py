@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 from typing import Annotated
 
+import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -34,6 +35,10 @@ gr_client = None
 while gr_client is None:
     try:
         gr_client = Client(GRADIO_URL)
+    except httpx.ConnectError as error:
+        # normal while the app loads its model, so one line with the reason is enough
+        LOG.warning(f"Gradio at {GRADIO_URL} is not ready yet: {error}. Retrying in 10 seconds")
+        time.sleep(10)
     except Exception:
         LOG.exception("Failed to connect to gradio. Retrying in 10 seconds")
         time.sleep(10)
