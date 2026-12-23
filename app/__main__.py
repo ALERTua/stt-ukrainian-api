@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from gradio_client import Client, handle_file
 
+from app.gradio_answer import transcript_from
+
 load_dotenv()
 
 
@@ -55,11 +57,8 @@ async def transcribe(
             api_name="/inference",
         )
         LOG.info(f"Transcription result: {result}")
-        try:
-            result = result.split("\n")[4].lstrip("> ")
-            LOG.info(f"Clean transcription result: {result}")
-        except IndexError, AttributeError:
-            LOG.debug("The transcription result has no clean line, it stays as it is")
+        result = transcript_from(result)
+        LOG.info(f"Clean transcription result: {result}")
 
         if response_format == "text":
             return Response(content=result, media_type="text/plain")
