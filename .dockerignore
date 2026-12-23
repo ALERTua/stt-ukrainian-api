@@ -4,6 +4,7 @@ litellm_uuid.txt
 *.cmd
 biome.json
 Modelfile
+justfile
 data/
 test/
 

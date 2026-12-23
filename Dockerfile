@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS production
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim AS production
 
 ARG PUID=1000
 ARG PGID=1000

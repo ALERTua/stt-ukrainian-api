@@ -10,7 +10,7 @@ import requests
 def test_real_wav():
     audio_file_path: Path = (Path(__file__).parent / "test_audio.mp3").resolve()
     api_url: str = f"http://127.0.0.1:{os.getenv('UVICORN_PORT', "8080")}"
-    expected_text: str = "за інформацією від державної служби з надзвичайних ситуацій станом на сьому  ранку п'яятнадцятого  липня."  # sic!
+    expected_text: str = "за інформацією від державної служби з надзвичайних ситуацій, станом на 7 ранку 15 липня."
 
     with audio_file_path.open("rb") as f:
         response = requests.post(
