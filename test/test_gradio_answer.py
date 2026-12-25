@@ -19,6 +19,9 @@ SUBTITLES = {"visible": True, "value": "a.srt", "__type__": "update"}
         (V3_ANSWER, "слава україні"),
         ((V6_MARKDOWN, SUBTITLES), "Слава Україні!"),
         ([V6_MARKDOWN, SUBTITLES], "Слава Україні!"),
+        (("**a.wav**\n\n\n> -\n\n\n**Audio duration**: 3.0 s (0.0 s of speech in 0 segment(s))", SUBTITLES), ""),
+        ("**a.wav**\n\n\n\n> \n\n\n\n**Audio duration**: 3.0", ""),
+        (("**a.wav**\n\n\n> - Так.\n\n\n**Audio duration**: 1.5 s", SUBTITLES), "- Так."),
     ],
 )
 def test_transcript_from(answer, expected):
