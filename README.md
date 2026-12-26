@@ -3,6 +3,13 @@
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 [![Russian Warship Go Fuck Yourself](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/RussianWarship.svg)](https://stand-with-ukraine.pp.ua)
 
+# THIS PROJECT MOVED TO [HA-UKRAINIAN-STT](https://github.com/ALERTua/ha-ukrainian-stt)
+
+> [!WARNING]
+> THIS PROJECT IS ARCHIVED AND GETS NO MORE UPDATES. USE [HA-UKRAINIAN-STT](https://github.com/ALERTua/ha-ukrainian-stt) INSTEAD. READ THE [MIGRATION GUIDE](https://github.com/ALERTua/ha-ukrainian-stt/blob/main/docs/migrating-from-the-two-containers.md).
+>
+> The new server runs the same w2v-bert-v6 model. It replaces this container and the container of stt_ukrainian_docker with one container, and it keeps the same OpenAI API on port 8000. It also works with the Wyoming integration of Home Assistant.
+
 Repository: [ALERTua/stt-ukrainian-api](https://github.com/ALERTua/stt-ukrainian-api)
 
 GitHub Docker Registry: https://github.com/ALERTua/stt-ukrainian-api/pkgs/container/stt-ukrainian-api
